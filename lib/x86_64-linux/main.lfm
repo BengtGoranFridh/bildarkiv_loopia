@@ -1,0 +1,236 @@
+object frmMain: TfrmMain
+  Left = 519
+  Height = 712
+  Top = 202
+  Width = 1321
+  Caption = 'Redigera bildarkiv'
+  ClientHeight = 712
+  ClientWidth = 1321
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnPaint = FormPaint
+  Position = poDesktopCenter
+  LCLVersion = '3.0.0.3'
+  object pnlTop: TPanel
+    Left = 0
+    Height = 50
+    Top = 0
+    Width = 1321
+    Align = alTop
+    ClientHeight = 50
+    ClientWidth = 1321
+    TabOrder = 6
+    object Label1: TLabel
+      Left = 1024
+      Height = 17
+      Top = 20
+      Width = 61
+      Anchors = [akTop, akRight]
+      Caption = 'Rubriker'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object Label3: TLabel
+      Left = 728
+      Height = 17
+      Top = 20
+      Width = 101
+      Anchors = [akTop, akRight]
+      Caption = 'Valda rubriker'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object pnlChanged: TPanel
+      Left = 972
+      Height = 11
+      Top = 28
+      Width = 11
+      Anchors = [akTop, akRight]
+      BevelOuter = bvNone
+      ParentColor = False
+      TabOrder = 0
+    end
+    object btnLoadSubject: TButton
+      Left = 1232
+      Height = 25
+      Hint = 'Lägg till en ny rubrik'
+      Top = 16
+      Width = 32
+      Anchors = [akTop, akRight]
+      Caption = '+'
+      Font.Height = -24
+      ParentFont = False
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 1
+      OnClick = btnLoadSubjectClick
+    end
+    object btnDelSubject: TButton
+      Left = 1272
+      Height = 25
+      Hint = ' Radera markerad rubrik'
+      Top = 16
+      Width = 32
+      Anchors = [akTop, akRight]
+      Caption = '-'
+      Font.Height = -24
+      ParentFont = False
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 2
+      OnClick = btnDelSubjectClick
+    end
+    object btnSearch: TButton
+      AnchorSideLeft.Side = asrCenter
+      AnchorSideRight.Side = asrCenter
+      Left = 1120
+      Height = 25
+      Top = 16
+      Width = 80
+      Anchors = [akTop, akRight]
+      Caption = 'Sök rubrik'
+      TabOrder = 3
+      OnClick = btnSearchClick
+    end
+  end
+  object pnlBottom: TPanel
+    Left = 0
+    Height = 33
+    Top = 679
+    Width = 1321
+    Align = alBottom
+    ClientHeight = 33
+    ClientWidth = 1321
+    TabOrder = 1
+    object lblRecNo: TLabel
+      Left = 1
+      Height = 25
+      Top = 7
+      Width = 1319
+      Align = alClient
+      Alignment = taCenter
+      BorderSpacing.Top = 6
+      ParentColor = False
+    end
+  end
+  object listBoxSubjects: TListBox
+    Left = 1021
+    Height = 629
+    Top = 50
+    Width = 300
+    Align = alRight
+    ItemHeight = 0
+    ScrollWidth = 600
+    TabOrder = 2
+    TopIndex = -1
+    OnDblClick = listBoxSubjectsDblClick
+  end
+  object listBoxSelectedSubjects: TListBox
+    Left = 721
+    Height = 629
+    Top = 50
+    Width = 300
+    Align = alRight
+    ItemHeight = 0
+    ScrollWidth = 600
+    TabOrder = 3
+    TopIndex = -1
+    OnDblClick = listBoxSelectedSubjectsDblClick
+  end
+  object grdBilder: TStringGrid
+    Left = 16
+    Height = 506
+    Top = 169
+    Width = 690
+    Anchors = [akTop, akLeft, akBottom]
+    AutoEdit = False
+    ColCount = 2
+    Columns = <    
+      item
+        Title.Caption = 'Filnamn (bildfil)'
+      end    
+      item
+        Title.Caption = 'Filnamn (databas referens)'
+      end>
+    DefaultColWidth = 330
+    DefaultRowHeight = 24
+    FixedCols = 0
+    Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRowSizing, goColSizing, goRowSelect, goSmoothScroll, goSelectionActive, goRowHighlight]
+    PopupMenu = PopupMenu1
+    TabOrder = 4
+    TitleFont.Style = [fsBold]
+    OnBeforeSelection = grdBilderBeforeSelection
+    OnDblClick = grdBilderDblClick
+    OnDrawCell = grdBilderDrawCell
+  end
+  object btnUpdateDb: TButton
+    Left = 64
+    Height = 25
+    Hint = 'Ladda filnamn på ev. nya bilder från gridden till databasen'
+    Top = 96
+    Width = 152
+    Caption = 'Uppdatera databas'
+    ParentShowHint = False
+    ShowHint = True
+    TabOrder = 5
+    OnClick = btnUpdateDbClick
+  end
+  object btnLoadGrid: TButton
+    Left = 64
+    Height = 25
+    Hint = 'Ladda grid med filnamnen i bildkatalogen'
+    Top = 56
+    Width = 152
+    Caption = 'Ladda grid'
+    ParentShowHint = False
+    ShowHint = True
+    TabOrder = 0
+    OnClick = btnLoadGridClick
+  end
+  object Label5: TLabel
+    Left = 24
+    Height = 17
+    Top = 144
+    Width = 268
+    Caption = 'Dubbelklicka på ett filnamn för att välja:'
+    Color = clForm
+    Font.Color = clBlue
+    ParentColor = False
+    ParentFont = False
+    Transparent = False
+  end
+  object btnSokBilder: TButton
+    Left = 416
+    Height = 65
+    Top = 56
+    Width = 104
+    Caption = 'Sök bilder'
+    ParentFont = False
+    TabOrder = 7
+    OnClick = btnSokBilderClick
+  end
+  object PopupRubriker: TPopupMenu
+    Left = 1001
+    Top = 116
+    object miRubrikerSidor: TMenuItem
+      Caption = 'Sidor'
+    end
+  end
+  object PopupValdaRubriker: TPopupMenu
+    Left = 748
+    Top = 116
+    object miValdaRubrikerSidor: TMenuItem
+      Caption = 'Sidor'
+    end
+  end
+  object PopupMenu1: TPopupMenu
+    Left = 388
+    Top = 428
+    object MenuItem1: TMenuItem
+      Caption = 'Radera Filnamn (databas referens)'
+      OnClick = MenuItem1Click
+    end
+  end
+end

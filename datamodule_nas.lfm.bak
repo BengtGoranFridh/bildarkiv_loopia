@@ -1,0 +1,75 @@
+object dmNas: TdmNas
+  OnDestroy = DataModuleDestroy
+  OldCreateOrder = False
+  Height = 475
+  HorizontalOffset = 881
+  VerticalOffset = 221
+  Width = 702
+  PPI = 96
+  object SQLNasTransaction: TSQLTransaction
+    Active = False
+    Database = MySQL57NasConnection
+    left = 217
+    top = 48
+  end
+  object MySQL57NasConnection: TMySQL57Connection
+    Connected = False
+    LoginPrompt = False
+    DatabaseName = 'loopia_trafikkunskap'
+    KeepConnection = False
+    Params.Strings = (
+      'Port=3306'
+    )
+    Password = 'mnibjb007'
+    Transaction = SQLNasTransaction
+    UserName = 'root'
+    HostName = '127.0.0.1'
+    SkipLibraryVersionCheck = False
+    left = 385
+    top = 48
+  end
+  object qrySubjects: TSQLQuery
+    FieldDefs = <>
+    Database = MySQL57NasConnection
+    Transaction = SQLNasTransaction
+    Options = [sqoAutoCommit]
+    Params = <>
+    left = 553
+    top = 136
+  end
+  object qryFix: TSQLQuery
+    FieldDefs = <>
+    Database = MySQL57NasConnection
+    Transaction = SQLNasTransaction
+    Options = [sqoAutoCommit]
+    Params = <>
+    left = 281
+    top = 144
+  end
+  object qryLinks: TSQLQuery
+    PacketRecords = 100
+    FieldDefs = <>
+    Database = MySQL57NasConnection
+    Transaction = SQLNasTransaction
+    Options = [sqoAutoCommit]
+    Params = <>
+    DataSource = dsBildarkiv
+    left = 553
+    top = 224
+  end
+  object qryBildarkiv: TSQLQuery
+    PacketRecords = 5000
+    FieldDefs = <>
+    Database = MySQL57NasConnection
+    Transaction = SQLNasTransaction
+    Options = [sqoAutoCommit]
+    Params = <>
+    left = 80
+    top = 225
+  end
+  object dsBildarkiv: TDataSource
+    DataSet = qryBildarkiv
+    left = 83
+    top = 295
+  end
+end

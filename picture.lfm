@@ -1,0 +1,19 @@
+object frmPicture: TfrmPicture
+  Left = 390
+  Height = 240
+  Top = 195
+  Width = 320
+  Caption = 'Foto'
+  ClientHeight = 240
+  ClientWidth = 320
+  Position = poDefault
+  LCLVersion = '3.0.0.3'
+  object Image1: TImage
+    Left = 0
+    Height = 240
+    Top = 0
+    Width = 320
+    Align = alClient
+    Proportional = True
+  end
+end
